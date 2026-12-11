@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The side-one cube permits only the unit type. Side zero in the natural-number extension has no effect on the eventual limit.",
+      "clause": "host-domain",
+      "conclusion": "The finite encoding includes exactly the positive integral side vectors bounded by the host cube, before quotienting by permutations.",
+      "definitions": "The host has three axes of length given by the same side parameter. Bounded zero-based side coordinates become positive side lengths on adding one.",
+      "dependencies": "The source definition in Section One and the individual fit criterion of Lemma Two dot One give the bounds on each side.",
+      "hypotheses": "Every axis of every counted piece has a positive integral length with the host side as its upper bound.",
+      "nonvacuity": "Each positive side admits the unit side on all three axes and therefore supports at least one eligible type.",
+      "quantifiers": "The side parameter is a positive integer in each instance of the count. The outer natural-number limit is eventually over that same range.",
+      "scope_and_credit": "The authors fix dimension three and let the common side length grow in the cube subquestion on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated copies receive separate indices. Shared boundaries between the corresponding closed geometric boxes are compatible with unique coverage of each unit-cell interior.",
+      "clause": "axis-parallel-tiling",
+      "conclusion": "A generic axis-parallel line through a piece interior cuts integer-length intervals that partition the host interval from zero, so each piece starts at integer coordinates. Conversely, exact unit-cell coverage yields a continuous axis-parallel tiling.",
+      "definitions": "The dependent piece index labels every copy of each type. The chosen permutation assigns its side lengths to the host axes and the origin locates its box.",
+      "dependencies": "The numerator requires the exact-volume relaxed predicate as well as the tiling predicate. Geometric equivalence uses the paper’s definition in Section One, subsection two.",
+      "hypotheses": "Every oriented box lies in the host by the upper endpoint constraint, and the half-open cell inequalities assign cells along all three axes.",
+      "nonvacuity": "At every positive side, place one unit cube at every unit cell to obtain an explicit witness for a tileable multiset.",
+      "quantifiers": "For each relaxed multiset, there must exist one choice of origin and orientation for each copy and exactly one covering copy for every host unit cell.",
+      "scope_and_credit": "This counts the tileable multisets of positive integer-sided boxes introduced by the four authors, with all three host sides equal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated sides satisfy the weak inequalities. Distinct sorted triples of equal volume retain separate multiplicity slots.",
+      "clause": "types-up-to-permutation",
+      "conclusion": "There is one multiplicity slot that can be nonzero per unordered triple of side lengths. Permuting the same triple cannot create a second represented type.",
+      "definitions": "The sequence of its side lengths in nondecreasing order is the unique canonical representative of a box type up to coordinate permutations.",
+      "dependencies": "The source’s convention up to coordinate permutations is stated in Section One, subsection two, and its sorted vectors are used in Lemma Two dot One.",
+      "hypotheses": "Positive multiplicity forces the side vector to be nondecreasing. The type domain already puts every side in the positive host-bounded range.",
+      "nonvacuity": "The triple with all sides equal to one belongs to the sorted domain for every positive host side.",
+      "quantifiers": "The sorting comparison applies to every box vector of positive multiplicity and to every ordered pair of its axis indices.",
+      "scope_and_credit": "The same type convention governs both counts in the cube ratio of the four authors. A separate choice of orientation is part of a tiling witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal side lengths are included and equal volumes belonging to distinct types still give separate factors. For side one the coefficient is one.",
+      "clause": "relaxed-coefficient",
+      "conclusion": "Coefficient extraction at the degree equal to the host volume counts precisely the functions passing the sorting and exact volume filters.",
+      "definitions": "One geometric factor belongs to each sorted triple and assigns a monomial whose exponent is its number of copies times its positive volume.",
+      "dependencies": "The fully capped product in Sections Five and Six gives the denominator. Interpreting each factor as a geometric series gives the finite count used by Lean.",
+      "hypotheses": "The sum of multiplicity times volume equals the cube volume. This equality bounds each multiplicity above by that volume, so the finite bound loses no admissible multiset.",
+      "nonvacuity": "Choosing the host volume many copies of the unit type supplies a term of the required degree for each positive side.",
+      "quantifiers": "For each positive side, the finite sum runs through all type coordinates and permits every multiplicity consistent with the exact volume.",
+      "scope_and_credit": "This is the explicit denominator in the authors’ cube subquestion on page sixteen, with the cap on every side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Types of zero multiplicity contribute no copies. Unsigned bounded multiplicities include zero so unused types are represented uniquely.",
+      "clause": "count-multiplicity-functions",
+      "conclusion": "The filtered cardinality counts each qualifying function once, even if the existential predicate is witnessed by several arrangements or index permutations.",
+      "definitions": "A multiplicity function specifies a multiset uniquely by how many times each sorted type occurs. Its value is independent of any chosen arrangement.",
+      "dependencies": "The same finite counting function is applied to the relaxed and tileable predicates. This matches the multiset convention in the source definitions.",
+      "hypotheses": "The relaxed predicate selects canonical exact-volume functions, and the numerator further imposes existence of a tiling for the same function.",
+      "nonvacuity": "The unit-cube multiset is one counted function for every positive side, regardless of the number of ways to label its copies in a tiling.",
+      "quantifiers": "Each finite count ranges over all bounded multiplicity functions on the cube’s type domain and applies a single predicate to each function.",
+      "scope_and_credit": "The cardinality represents the authors’ partition function, which counts realizable multisets rather than arrangements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side one the witness uses exactly one unit cube. The zero side value of the Lean sequence lies outside the original positive domain.",
+      "clause": "denominator-positive",
+      "conclusion": "The exact volume equality holds, proving the relaxed cardinality is positive at every source parameter and the real quotient is well defined there.",
+      "definitions": "Give the sorted type with three unit sides a multiplicity equal to the host volume and assign zero copies to every other type.",
+      "dependencies": "Positivity follows from the relaxed definition and its surviving unit-type factor. The Lean target expresses the limit directly and does not assume positivity as an extra premise.",
+      "hypotheses": "The unit type fits, its volume is one, and the chosen multiplicity is the largest value allowed by the finite multiplicity domain.",
+      "nonvacuity": "The displayed witness explicitly fulfills the relaxed conditions and can also tile by assigning a unit cube to each cell.",
+      "quantifiers": "At each positive integer side the same unit-cube witness method gives one function in the relaxed count.",
+      "scope_and_credit": "This is a boundary check of the denominator in the authors’ cube question, using the same box type and volume conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including zero in the Lean sequence does not affect the limiting claim because threshold one restricts to the original positive domain.",
+      "clause": "ratio-limit-one",
+      "conclusion": "Convergence of the real quotient to one is the positive proposition. The natural-number atTop filter and the real neighborhood of one give exactly the stated epsilon condition.",
+      "definitions": "The ratio has the tileable multiset cardinality as the numerator and the relaxed cardinality as the denominator, both cast to the reals.",
+      "dependencies": "The conclusion uses the finite relaxed count, the tiling predicate, real division and the metric characterization of a real filter limit.",
+      "hypotheses": "Both counts have the same cube and exact host volume. The denominator is positive on the entire positive-integer tail by the unit-cube witness.",
+      "nonvacuity": "The unit-cube witness ensures the denominator stays positive on the tail and the tiling count is a nonempty subcount of it.",
+      "quantifiers": "For every positive real tolerance there is a positive integer threshold at or above which every integer side satisfies the strict distance bound.",
+      "scope_and_credit": "Section Six, item two asks this cube ratio question by analogy with the square equivalent. The known logarithmic leading term leaves this ratio unresolved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09a512d288c02416c8e67010e4245578a42b8b61475376b434897688edc4db0d",
+  "repository": "lean4human/L4H-20261211-145831-AE70-CubePartitionRelaxedCountAsymptotic",
+  "reviewer_operation": "site-review-Kie7iZYk4l5lpQViESj_s-MXT6p4AMIMscCNCqPfaWs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version explicitly singles out the cube ratio in Section Six, item two, after asking about multiplicative equivalence for the square. The frozen manuscript states the positive limit with the same finite capped product and the epsilon condition. The seven clauses account for the common positive integer side, axis-parallel realizability, equality of rotated types, the exact-volume coefficient, counting each multiset once, denominator positivity, and the eventual quotient limit. The headline request for lower-order terms and the square question have separate scope. Corollary One dot Four supplies only the leading logarithmic estimate for the cube.",
+  "source_digest": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9",
+  "target_id": "proposition"
+}

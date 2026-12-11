@@ -24,6 +24,30 @@
           "value": "确定在总体积等于宿主立方体体积、且每块长方体均可单独放入宿主的多重集中，均匀选出的多重集可铺砌宿主的概率是否趋于一。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal side lengths are allowed by the nondecreasing ordering. At side one there is exactly the unit-cube multiset. The side-zero extension is outside the original domain and is ignored by the eventual filter.",
+        "correspondence": {
+          "conclusion": "As the common cube side grows through positive integers, the real quotient of the tileable multiset count by the relaxed multiset count tends to one. The epsilon formulation takes a positive tolerance, then an eventual threshold, then every integer at or above that threshold.",
+          "correspondence": "Each factor of the finite product is a geometric series whose exponent counts repeated copies of its box type weighted by its volume. The weighted sum therefore encodes the chosen coefficient. Positive integral side lengths and axis-parallel tiling allow integer placement origins by transverse line slicing, so exact coverage of unit cells gives the same tiling predicate.",
+          "definitions": "A box type is an unordered triple of positive integer side lengths, represented by a sorted triple. A tiling realizes a multiset through axis-parallel placements with disjoint interiors covering the host. In the relaxed count every box fits the host separately and the combined volume equals the host volume.",
+          "hypotheses": "The cube side ranges over the positive integers. Each side of each box is positive and integral, and each type in the relaxed count has all its sides at most the cube side. Tiling permits independent permutations of each piece’s three axes.",
+          "reviewer": "site-review-Kie7iZYk4l5lpQViESj_s-MXT6p4AMIMscCNCqPfaWs",
+          "scope": "The source registers a three-dimensional ratio subquestion. The square ratio, lower-order terms for both dimensions, the fixed-width rectangle error, and the growing-width criterion have separate source scope. Leading logarithmic asymptotics provide background for the cube ratio.",
+          "source_statement": "Page sixteen, Section Six, item two of the first arXiv version explicitly displays the cube ratio and asks the analogous question after describing asymptotic equivalence in the square case."
+        },
+        "dependencies": "The correspondence uses the paper’s box count definition, the individual fit criterion of Lemma Two dot One, the relaxed generating product in Section Five, and the ratio in Section Six. The Lean target constructs its finite counts and the filter limit with Mathlib.",
+        "domains": "Lean uses a three-element axis index, bounded zero-based coordinates shifted by one for pieces, finite natural multiplicities, and real division. The natural-number filter eventually ranges over the positive integers.",
+        "evidence": {
+          "audit_sha256": "176c1efb870ad040d04f3e8193f91793ce4f1ff725d71b6ebeb9c36a57bfe2ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09a512d288c02416c8e67010e4245578a42b8b61475376b434897688edc4db0d"
+        },
+        "nonvacuity": "For each positive host side, the multiset of unit cubes with total volume equal to the host volume witnesses a positive relaxed count and a positive tileable count.",
+        "preparer": "site-publication-17869d8e1adc6d05af5e81320716a8ecead9040d",
+        "reviewer": "site-review-Kie7iZYk4l5lpQViESj_s-MXT6p4AMIMscCNCqPfaWs",
+        "source_sha256": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9",
+        "target_digest": "3db95d327a44445d33800b5cfd8411945ee9d0330245b94b4d91dd89c6d5bdd3"
+      },
       "source": {
         "authors": [
           "Krystian Gajdzica",
@@ -37,7 +61,7 @@
         "revision": "17869d8e1adc6d05af5e81320716a8ecead9040d",
         "sha256": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3db95d327a44445d33800b5cfd8411945ee9d0330245b94b4d91dd89c6d5bdd3"
     }
   }
