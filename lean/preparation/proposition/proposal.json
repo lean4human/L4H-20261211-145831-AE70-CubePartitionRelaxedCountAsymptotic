@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The side length $n$ ranges over positive integers.",
+      "id": "host-domain",
+      "lean_fragment": "  let BoxType (n : ℕ) := Fin 3 → Fin n\n  let side (n : ℕ) (box : BoxType n) (axis : Fin 3) : ℕ := (box axis).val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(n,n,n)$ count the multisets of box types that admit a tiling of $[0,n]^3$.",
+      "id": "axis-parallel-tiling",
+      "lean_fragment": "  let tiles (n : ℕ) (multiplicities : Multiplicities n) : Prop :=\n    let Piece := Σ box : BoxType n, Fin (multiplicities box).val\n    ∃ (origin : Piece → Fin 3 → ℕ) (orientation : Piece → Equiv.Perm (Fin 3)),\n      (∀ (piece : Piece) (axis : Fin 3),\n        origin piece axis + side n piece.1 (orientation piece axis) ≤ n) ∧\n      (∀ cell : Fin 3 → Fin n, ∃! piece : Piece, ∀ axis : Fin 3,\n        origin piece axis ≤ (cell axis).val ∧\n        (cell axis).val < origin piece axis + side n piece.1 (orientation piece axis))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces are axis-parallel rectangular boxes with positive integer side lengths. Permuting a piece's three side lengths preserves its type.",
+      "id": "types-up-to-permutation",
+      "lean_fragment": "    (∀ box : BoxType n, 0 < (multiplicities box).val →\n      ∀ i j : Fin 3, i ≤ j → side n box i ≤ side n box j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR_n=[x^{n^3}]\\prod_{1\\le a\\le b\\le c\\le n}(1-x^{abc})^{-1}.\n$$\nThe coefficient $R_n$ counts multisets of individually fitting boxes with total volume $n^3$. Each sorted triple contributes its own factor, even when several types have the same volume.",
+      "id": "relaxed-coefficient",
+      "lean_fragment": "  let Multiplicities (n : ℕ) := BoxType n → Fin (n ^ 3 + 1)\n  let relaxed (n : ℕ) (multiplicities : Multiplicities n) : Prop :=\n    (∀ box : BoxType n, 0 < (multiplicities box).val →\n      ∀ i j : Fin 3, i ≤ j → side n box i ≤ side n box j) ∧\n    (Finset.sum (Finset.univ : Finset (Fin 3 → Fin n)) (fun box =>\n      (multiplicities box).val * Finset.prod Finset.univ (side n box))) = n ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each multiset is counted once regardless of how many tilings realize it.",
+      "id": "count-multiplicity-functions",
+      "lean_fragment": "  let count (n : ℕ) (condition : Multiplicities n → Prop) : ℕ :=\n    let all : Finset ((Fin 3 → Fin n) → Fin (n ^ 3 + 1)) := Finset.univ\n    (all.filter condition).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The all-unit-cube multiset gives $R_n>0$.",
+      "id": "denominator-positive",
+      "lean_fragment": "  let relaxed (n : ℕ) (multiplicities : Multiplicities n) : Prop :=\n    (∀ box : BoxType n, 0 < (multiplicities box).val →\n      ∀ i j : Fin 3, i ≤ j → side n box i ≤ side n box j) ∧\n    (Finset.sum (Finset.univ : Finset (Fin 3 → Fin n)) (fun box =>\n      (multiplicities box).val * Finset.prod Finset.univ (side n box))) = n ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $p(n,n,n)/R_n$ tend to $1$ as $n$ tends to infinity? Equivalently, does every $\\varepsilon>0$ admit a positive integer $N$ such that $\\left|p(n,n,n)/R_n-1\\right|<\\varepsilon$ for every integer $n\\ge N$?",
+      "id": "ratio-limit-one",
+      "lean_fragment": "  exact Filter.Tendsto\n    (fun n : ℕ =>\n      (count n (fun m => relaxed n m ∧ tiles n m) : ℝ) /\n        (count n (relaxed n) : ℝ))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17869d8e1adc6d05af5e81320716a8ecead9040d",
+  "reading": {
+    "en": {
+      "contribution": "The target translates that relative asymptotic into a real limit of two finite counts. An exact volume constraint defines the relaxed count, and the numerator adds witnesses for orientation, placement and exact coverage by the chosen pieces.",
+      "credit": "Krystian Gajdzica, Robin Visser, Maciej Zakarczemny and Błażej Żmija posed the cube ratio question and obtained the leading logarithmic asymptotic for the cube count. They cited numerical evidence of Gajdzica and Zakarczemny for the separate square question.",
+      "motivation": "The relaxed generating product counts all multisets whose boxes fit individually and have the exact host volume. The question asks whether a uniformly chosen multiset from this finite set can tile the host cube with probability tending to one.",
+      "statement": "Let $p(n,n,n)$ count the multisets of box types that admit a tiling of $[0,n]^3$. Define\n$$\nR_n=[x^{n^3}]\\prod_{1\\le a\\le b\\le c\\le n}(1-x^{abc})^{-1}.\n$$\nThe coefficient $R_n$ counts multisets of individually fitting boxes with total volume $n^3$. Each sorted triple contributes its own factor, even when several types have the same volume. Does $p(n,n,n)/R_n$ tend to $1$ as $n$ tends to infinity? Equivalently, does every $\\varepsilon>0$ admit a positive integer $N$ such that $\\left|p(n,n,n)/R_n-1\\right|<\\varepsilon$ for every integer $n\\ge N$?",
+      "title": "Is the cube partition count asymptotic to the relaxed count?"
+    },
+    "zh": {
+      "contribution": "形式化目标将原题写成两个有限计数之比的实数极限。分母以精确体积筛选重数函数，分子再要求能够对多重集中的各块选择朝向和位置，使每个单位格恰好被一块覆盖。",
+      "credit": "立方体比值问题由 Krystian Gajdzica、Robin Visser、Maciej Zakarczemny 和 Błażej Żmija 提出。四位作者得到了立方体分拆计数的对数首项，并在另一项正方形问题中援引了 Gajdzica 和 Zakarczemny 的数值证据。",
+      "motivation": "松弛生成函数计数总体积恰等于宿主体积、每块均可单独放入宿主的长方体多重集。原题问从这些多重集中均匀抽取一个时，能够铺砌宿主立方体的概率是否趋于一。",
+      "statement": "令 $p(n,n,n)$ 为能够铺砌 $[0,n]^3$ 的长方体类型多重集的个数。定义\n$$\nR_n=[x^{n^3}]\\prod_{1\\le a\\le b\\le c\\le n}(1-x^{abc})^{-1}.\n$$\n系数 $R_n$ 计数总体积为 $n^3$ 且每块长方体均可单独放入宿主立方体的多重集。每个排序后的边长三元组各贡献一个因子，即使不同类型的体积相同。随着 $n$ 趋于无穷，$p(n,n,n)/R_n$ 是否趋于 $1$？等价地，是否对每个 $\\varepsilon>0$ 都存在正整数 $N$，使得每个整数 $n\\ge N$ 都满足 $\\left|p(n,n,n)/R_n-1\\right|<\\varepsilon$？",
+      "title": "立方体分拆计数是否渐近等于松弛计数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-145831-AE70-CubePartitionRelaxedCountAsymptotic",
+  "review_scope": {
+    "boundary_cases": "Equal side lengths are allowed by the nondecreasing ordering. At side one there is exactly the unit-cube multiset. The side-zero extension is outside the original domain and is ignored by the eventual filter.",
+    "correspondence": {
+      "conclusion": "As the common cube side grows through positive integers, the real quotient of the tileable multiset count by the relaxed multiset count tends to one. The epsilon formulation takes a positive tolerance, then an eventual threshold, then every integer at or above that threshold.",
+      "correspondence": "Each factor of the finite product is a geometric series whose exponent counts repeated copies of its box type weighted by its volume. The weighted sum therefore encodes the chosen coefficient. Positive integral side lengths and axis-parallel tiling allow integer placement origins by transverse line slicing, so exact coverage of unit cells gives the same tiling predicate.",
+      "definitions": "A box type is an unordered triple of positive integer side lengths, represented by a sorted triple. A tiling realizes a multiset through axis-parallel placements with disjoint interiors covering the host. In the relaxed count every box fits the host separately and the combined volume equals the host volume.",
+      "hypotheses": "The cube side ranges over the positive integers. Each side of each box is positive and integral, and each type in the relaxed count has all its sides at most the cube side. Tiling permits independent permutations of each piece’s three axes.",
+      "reviewer": "site-review-Kie7iZYk4l5lpQViESj_s-MXT6p4AMIMscCNCqPfaWs",
+      "scope": "The source registers a three-dimensional ratio subquestion. The square ratio, lower-order terms for both dimensions, the fixed-width rectangle error, and the growing-width criterion have separate source scope. Leading logarithmic asymptotics provide background for the cube ratio.",
+      "source_statement": "Page sixteen, Section Six, item two of the first arXiv version explicitly displays the cube ratio and asks the analogous question after describing asymptotic equivalence in the square case."
+    },
+    "dependencies": "The correspondence uses the paper’s box count definition, the individual fit criterion of Lemma Two dot One, the relaxed generating product in Section Five, and the ratio in Section Six. The Lean target constructs its finite counts and the filter limit with Mathlib.",
+    "domains": "Lean uses a three-element axis index, bounded zero-based coordinates shifted by one for pieces, finite natural multiplicities, and real division. The natural-number filter eventually ranges over the positive integers.",
+    "nonvacuity": "For each positive host side, the multiset of unit cubes with total volume equal to the host volume witnesses a positive relaxed count and a positive tileable count.",
+    "preparer": "site-publication-17869d8e1adc6d05af5e81320716a8ecead9040d",
+    "reviewer": "site-review-Kie7iZYk4l5lpQViESj_s-MXT6p4AMIMscCNCqPfaWs",
+    "source_sha256": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9",
+    "target_digest": "3db95d327a44445d33800b5cfd8411945ee9d0330245b94b4d91dd89c6d5bdd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krystian Gajdzica",
+      "Robin Visser",
+      "Maciej Zakarczemny",
+      "Błażej Żmija"
+    ],
+    "locator": "Section Six, item two, the cube ratio question in Squares and cubes, page sixteen",
+    "path": "README.md",
+    "prior_credit": "Gajdzica, Visser, Zakarczemny, and Żmija posed the cube ratio question by analogy with the square case and established the leading logarithmic asymptotic for the cube.",
+    "revision": "17869d8e1adc6d05af5e81320716a8ecead9040d",
+    "sha256": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9"
+  },
+  "source_digest": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9",
+  "sources": {
+    "README.md": {
+      "sha256": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let BoxType (n : ℕ) := Fin 3 → Fin n\n  let side (n : ℕ) (box : BoxType n) (axis : Fin 3) : ℕ := (box axis).val + 1\n  let Multiplicities (n : ℕ) := BoxType n → Fin (n ^ 3 + 1)\n  let relaxed (n : ℕ) (multiplicities : Multiplicities n) : Prop :=\n    (∀ box : BoxType n, 0 < (multiplicities box).val →\n      ∀ i j : Fin 3, i ≤ j → side n box i ≤ side n box j) ∧\n    (Finset.sum (Finset.univ : Finset (Fin 3 → Fin n)) (fun box =>\n      (multiplicities box).val * Finset.prod Finset.univ (side n box))) = n ^ 3\n  let tiles (n : ℕ) (multiplicities : Multiplicities n) : Prop :=\n    let Piece := Σ box : BoxType n, Fin (multiplicities box).val\n    ∃ (origin : Piece → Fin 3 → ℕ) (orientation : Piece → Equiv.Perm (Fin 3)),\n      (∀ (piece : Piece) (axis : Fin 3),\n        origin piece axis + side n piece.1 (orientation piece axis) ≤ n) ∧\n      (∀ cell : Fin 3 → Fin n, ∃! piece : Piece, ∀ axis : Fin 3,\n        origin piece axis ≤ (cell axis).val ∧\n        (cell axis).val < origin piece axis + side n piece.1 (orientation piece axis))\n  let count (n : ℕ) (condition : Multiplicities n → Prop) : ℕ :=\n    let all : Finset ((Fin 3 → Fin n) → Fin (n ^ 3 + 1)) := Finset.univ\n    (all.filter condition).card\n  exact Filter.Tendsto\n    (fun n : ℕ =>\n      (count n (fun m => relaxed n m ∧ tiles n m) : ℝ) /\n        (count n (relaxed n) : ℝ))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "3db95d327a44445d33800b5cfd8411945ee9d0330245b94b4d91dd89c6d5bdd3"
+  },
+  "target_id": "proposition"
+}
