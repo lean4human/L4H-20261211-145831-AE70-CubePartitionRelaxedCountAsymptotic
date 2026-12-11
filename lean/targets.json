@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-145831-AE70-CubePartitionRelaxedCountAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p(n,n,n)$ count the multisets of box types that admit a tiling of $[0,n]^3$. Define\n$$\nR_n=[x^{n^3}]\\prod_{1\\le a\\le b\\le c\\le n}(1-x^{abc})^{-1}.\n$$\nThe coefficient $R_n$ counts multisets of individually fitting boxes with total volume $n^3$. Each sorted triple contributes its own factor, even when several types have the same volume. Does $p(n,n,n)/R_n$ tend to $1$ as $n$ tends to infinity? Equivalently, does every $\\varepsilon>0$ admit a positive integer $N$ such that $\\left|p(n,n,n)/R_n-1\\right|<\\varepsilon$ for every integer $n\\ge N$?",
+          "title": "Is the cube partition count asymptotic to the relaxed count?",
+          "value": "Determine whether a multiset of individually fitting box types chosen uniformly at the exact volume of the host cube admits an axis-parallel tiling with probability tending to one."
+        },
+        "zh": {
+          "statement": "令 $p(n,n,n)$ 为能够铺砌 $[0,n]^3$ 的长方体类型多重集的个数。定义\n$$\nR_n=[x^{n^3}]\\prod_{1\\le a\\le b\\le c\\le n}(1-x^{abc})^{-1}.\n$$\n系数 $R_n$ 计数总体积为 $n^3$ 且每块长方体均可单独放入宿主立方体的多重集。每个排序后的边长三元组各贡献一个因子，即使不同类型的体积相同。随着 $n$ 趋于无穷，$p(n,n,n)/R_n$ 是否趋于 $1$？等价地，是否对每个 $\\varepsilon>0$ 都存在正整数 $N$，使得每个整数 $n\\ge N$ 都满足 $\\left|p(n,n,n)/R_n-1\\right|<\\varepsilon$？",
+          "title": "立方体分拆计数是否渐近等于松弛计数？",
+          "value": "确定在总体积等于宿主立方体体积、且每块长方体均可单独放入宿主的多重集中，均匀选出的多重集可铺砌宿主的概率是否趋于一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krystian Gajdzica",
+          "Robin Visser",
+          "Maciej Zakarczemny",
+          "Błażej Żmija"
+        ],
+        "locator": "Section Six, item two, the cube ratio question in Squares and cubes, page sixteen",
+        "path": "README.md",
+        "prior_credit": "Gajdzica, Visser, Zakarczemny, and Żmija posed the cube ratio question by analogy with the square case and established the leading logarithmic asymptotic for the cube.",
+        "revision": "17869d8e1adc6d05af5e81320716a8ecead9040d",
+        "sha256": "705568b76308fdd16cf0d4a392a864abf1d43b671f8511b309fffe98d07374d9"
+      },
+      "state": "preparing",
+      "target_digest": "3db95d327a44445d33800b5cfd8411945ee9d0330245b94b4d91dd89c6d5bdd3"
+    }
+  }
 }
